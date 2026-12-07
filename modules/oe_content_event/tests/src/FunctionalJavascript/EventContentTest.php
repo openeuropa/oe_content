@@ -469,17 +469,15 @@ class EventContentTest extends ContentTestBase {
     $this->drupalGet($node->toUrl('edit-form'));
     $page = $this->getSession()->getPage();
     $page->pressButton('Online');
-    $page->selectFieldOption('Online type', 'Facebook');
+    $this->fillFieldInRegion('Online link', 'URL', 'http://ec.europa.eu/2');
+    $this->fillFieldInRegion('Online link', 'Link text', 'Online link');
     $page->pressButton('Save');
     $assert_session->statusMessageContains('Online time field is required.', 'error');
-    $assert_session->statusMessageContains('Online link field is required.', 'error');
 
     // Make sure that the errors related to the Online fields are fixed.
     $this->fillDateRangeTimezoneField('Start date', 'Online time', '22-02-2019 02:30', 'Europe/Brussels');
     $this->fillDateRangeTimezoneField('End date', 'Online time', '22-02-2019 14:30', 'Europe/Brussels');
     $this->getSession()->getPage()->fillField('Online description', 'Online description text');
-    $this->fillFieldInRegion('Online link', 'URL', 'http://ec.europa.eu/2');
-    $this->fillFieldInRegion('Online link', 'Link text', 'Online link');
     $this->getSession()->getPage()->pressButton('Save');
     $assert_session->statusMessageContains('Event My Event item has been updated.', 'status');
 

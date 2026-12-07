@@ -263,6 +263,11 @@ interface EventNodeWrapperInterface {
    *
    * @return bool
    *   Whether event has the online type.
+   *
+   * @deprecated in oe_content:4.16.0 and is removed from oe_content:5.0.0. The
+   *   oe_event_online_type field is deprecated, every event with online link
+   *   and online dates is a livestream. Use ::hasOnlineLink() and
+   *   ::hasOnlineDates() instead.
    */
   public function hasOnlineType(): bool;
 
