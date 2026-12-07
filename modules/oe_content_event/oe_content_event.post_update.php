@@ -149,3 +149,11 @@ function oe_content_event_post_update_20004(): void {
     $field_config->save();
   }
 }
+
+/**
+ * Mark the Online type field as deprecated.
+ */
+function oe_content_event_post_update_40001(): void {
+  // Sites may have removed the field already.
+  FieldConfig::load('node.oe_event.oe_event_online_type')?->setLabel('Online type (deprecated)')->save();
+}

@@ -25,7 +25,6 @@ class EventFieldsRequiredValidator extends ConstraintValidator {
     $this->validateRegistrationGroupFields($constraint, $node);
 
     $online_required_fields = [
-      'oe_event_online_type',
       'oe_event_online_dates',
       'oe_event_online_link',
     ];

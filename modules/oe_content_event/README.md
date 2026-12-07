@@ -76,3 +76,10 @@ The helper class can be used as follows:
   // Call the changeFieldType() with the new daterange_timezone field configs to complete the replacement.
   EventDateRangeFieldTypeChanger::changeFieldType('oe_event_online_dates', $field_storage, $field_config);
 ```
+
+## Deprecating the Online type field and removing it as of 5.x version
+
+The `oe_event_online_type` field is deprecated in 4.16.0 and will be removed in 5.0.0: every event with an online link
+and online dates is a livestream. The field is hidden from the form display on new installations and its label is
+suffixed with "(deprecated)". `EventNodeWrapperInterface::hasOnlineType()` is deprecated as well, use
+`hasOnlineLink()` and `hasOnlineDates()` instead.

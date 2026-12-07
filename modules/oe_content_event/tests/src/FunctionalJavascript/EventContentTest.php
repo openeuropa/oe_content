@@ -69,12 +69,10 @@ class EventContentTest extends ContentTestBase {
 
     // The online group is collapsed by default.
     $assert_session->pageTextContains('Online');
-    $assert_session->pageTextNotContains('Online type');
     $assert_session->pageTextNotContains('Online time');
     $assert_session->pageTextNotContains('Online description');
     $assert_session->pageTextNotContains('Online link');
     $page->pressButton('Online');
-    $assert_session->pageTextContains('Online type');
     $assert_session->pageTextContains('Online time');
     $assert_session->pageTextContains('Online description');
     $assert_session->pageTextContains('Online link');
@@ -220,12 +218,6 @@ class EventContentTest extends ContentTestBase {
 
     // Online field group.
     $page->pressButton('Online');
-    $this->assertSelectOptions('Online type', [
-      '- None -',
-      'Facebook',
-      'Livestream',
-    ]);
-    $page->selectFieldOption('Online type', 'Facebook');
     $this->fillDateRangeTimezoneField('Start date', 'Online time', '22-02-2019 02:30', 'Europe/Brussels');
     $this->fillDateRangeTimezoneField('End date', 'Online time', '22-02-2019 14:30', 'Europe/Brussels');
     $page->fillField('Online description', 'Online description text');
@@ -344,7 +336,6 @@ class EventContentTest extends ContentTestBase {
     $assert_session->pageTextContains('Status description message');
     $assert_session->linkExists('Website');
     $assert_session->linkExists('X');
-    $assert_session->pageTextContains('Facebook');
     $assert_session->pageTextContains('Media image');
     $assert_session->pageTextContains('Online description text');
     $assert_session->pageTextContains('Fri, 22 Feb 2019 - 02:30');
@@ -469,17 +460,15 @@ class EventContentTest extends ContentTestBase {
     $this->drupalGet($node->toUrl('edit-form'));
     $page = $this->getSession()->getPage();
     $page->pressButton('Online');
-    $page->selectFieldOption('Online type', 'Facebook');
+    $this->fillFieldInRegion('Online link', 'URL', 'http://ec.europa.eu/2');
+    $this->fillFieldInRegion('Online link', 'Link text', 'Online link');
     $page->pressButton('Save');
     $assert_session->statusMessageContains('Online time field is required.', 'error');
-    $assert_session->statusMessageContains('Online link field is required.', 'error');
 
     // Make sure that the errors related to the Online fields are fixed.
     $this->fillDateRangeTimezoneField('Start date', 'Online time', '22-02-2019 02:30', 'Europe/Brussels');
     $this->fillDateRangeTimezoneField('End date', 'Online time', '22-02-2019 14:30', 'Europe/Brussels');
     $this->getSession()->getPage()->fillField('Online description', 'Online description text');
-    $this->fillFieldInRegion('Online link', 'URL', 'http://ec.europa.eu/2');
-    $this->fillFieldInRegion('Online link', 'Link text', 'Online link');
     $this->getSession()->getPage()->pressButton('Save');
     $assert_session->statusMessageContains('Event My Event item has been updated.', 'status');
 
