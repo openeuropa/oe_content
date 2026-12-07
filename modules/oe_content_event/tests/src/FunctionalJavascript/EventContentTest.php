@@ -69,12 +69,10 @@ class EventContentTest extends ContentTestBase {
 
     // The online group is collapsed by default.
     $assert_session->pageTextContains('Online');
-    $assert_session->pageTextNotContains('Online type');
     $assert_session->pageTextNotContains('Online time');
     $assert_session->pageTextNotContains('Online description');
     $assert_session->pageTextNotContains('Online link');
     $page->pressButton('Online');
-    $assert_session->pageTextContains('Online type');
     $assert_session->pageTextContains('Online time');
     $assert_session->pageTextContains('Online description');
     $assert_session->pageTextContains('Online link');
@@ -220,12 +218,6 @@ class EventContentTest extends ContentTestBase {
 
     // Online field group.
     $page->pressButton('Online');
-    $this->assertSelectOptions('Online type', [
-      '- None -',
-      'Facebook',
-      'Livestream',
-    ]);
-    $page->selectFieldOption('Online type', 'Facebook');
     $this->fillDateRangeTimezoneField('Start date', 'Online time', '22-02-2019 02:30', 'Europe/Brussels');
     $this->fillDateRangeTimezoneField('End date', 'Online time', '22-02-2019 14:30', 'Europe/Brussels');
     $page->fillField('Online description', 'Online description text');
