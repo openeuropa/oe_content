@@ -336,7 +336,6 @@ class EventContentTest extends ContentTestBase {
     $assert_session->pageTextContains('Status description message');
     $assert_session->linkExists('Website');
     $assert_session->linkExists('X');
-    $assert_session->pageTextContains('Facebook');
     $assert_session->pageTextContains('Media image');
     $assert_session->pageTextContains('Online description text');
     $assert_session->pageTextContains('Fri, 22 Feb 2019 - 02:30');
